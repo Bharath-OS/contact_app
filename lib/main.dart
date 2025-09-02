@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:week12/screens/register.dart';
+import 'package:week12/Screens/splash.dart';
 
 void main() => runApp(MyApp());
 
@@ -8,7 +8,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: RegistrationScreen());
+    return MaterialApp(
+      home: SplashSreen()
+    );
   }
 }
-

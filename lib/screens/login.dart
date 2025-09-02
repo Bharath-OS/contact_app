@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:week12/local_storage.dart';
+import 'package:week12/screens/home.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({Key? key}) : super(key: key);
+  const LoginPage({super.key});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -23,15 +24,22 @@ class _LoginPageState extends State<LoginPage> {
   void _login() async {
     if (_formKey.currentState!.validate()) {
       // Handle login logic here
-      final pref = await SharedPreferences.getInstance();
-      bool isLogged = await pref.getBool('isLogged') ?? false;
-      // String userName = await pref.getString('username', _nameController.text);
-      if (!isLogged) {
-        await pref.setBool('isLogged', true);
-        await pref.setString('username', _nameController.text);
+      // bool? isLogged = await LocalStorage.isLoggedIn;
+      String name = await LocalStorage.getUserName;
+      String email = await LocalStorage.getEmail;
+      print(name);
+      print(email);
+
+      if (name == _nameController.text && email == _emailController.text) {
+        LocalStorage.setLogin(true);
+        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>HomeScreen()));
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Login Successful')),
+        );
+      } else {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Login Successful')));
+        ).showSnackBar(const SnackBar(content: Text('Login unsuccessful, Register instead')));
       }
     }
   }

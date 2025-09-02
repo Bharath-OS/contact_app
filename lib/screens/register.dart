@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:week12/screens/login.dart';
+import 'package:week12/Screens/login.dart';
+import 'package:week12/local_storage.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
@@ -15,24 +15,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   final _emailController = TextEditingController();
 
   final _phoneNumberController = TextEditingController();
-  SharedPreferences? prefs;
-  @override
-  void initState() {
-    super.initState();
-    initialize();
-  }
-
-  void initialize()async{
-    prefs = await SharedPreferences.getInstance();
-  }
-
+  final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text("Register Page"),
         centerTitle: true,
-        titleTextStyle: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+        titleTextStyle: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
         backgroundColor: Colors.blue,
       ),
       body: SafeArea(
@@ -48,11 +38,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                const Text(
                   "Register",
                   style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold),
                 ),
                 Form(
+                  key: _formKey,
                   child: Column(
                     spacing: 20,
                     children: [
@@ -96,18 +87,14 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
-                      child: Text("Login",style: TextStyle(fontWeight: FontWeight.bold),),
+                      child:const Text("Login",style: TextStyle(fontWeight: FontWeight.bold),),
                     ),
                     SizedBox(width: 20),
                     ElevatedButton(
                       onPressed: () async{
-                        bool islogged = await isLoggedIn(_nameController.text);
-                        if(!islogged){
-                          Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>LoginPage()));
-                        }
-                        else{
-                          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("You have already registered")));
-                        }
+                        await LocalStorage.saveData(name: _nameController.text, email: _emailController.text, phone: _phoneNumberController.text);
+                        LocalStorage.setRegistered(true);
+                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>LoginPage()));
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.blue,
@@ -116,7 +103,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                           borderRadius: BorderRadius.circular(5),
                         ),
                       ),
-                      child: Text("Register",style: TextStyle(fontWeight: FontWeight.bold)),
+                      child:const Text("Register",style: TextStyle(fontWeight: FontWeight.bold)),
                     ),
                   ],
                 ),
@@ -128,18 +115,18 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     );
   }
 
-  Future<bool> isLoggedIn(String userName)async{
-    final prefs = await SharedPreferences.getInstance();
-    String? name = prefs.getString('username');
-    if(name == userName){
-      return true;
-    }
-    return false;
-  }
-  Future<void> saveData(String userName, String email, String phoneNumber)async{
-    final pref = await SharedPreferences.getInstance();
-    await pref.setString('usernmae', userName);
-    await pref.setString('email',email);
-    await pref.setString('phone',phoneNumber);
-  }
+  // Future<bool> isLoggedIn(String userName)async{
+  //   final prefs = await SharedPreferences.getInstance();
+  //   String? name = prefs.getString('username');
+  //   if(name == userName){
+  //     return true;
+  //   }
+  //   return false;
+  // }
+  // Future<void> saveData(String userName, String email, String phoneNumber)async{
+  //   final pref = await SharedPreferences.getInstance();
+  //   await pref.setString('username', userName);
+  //   await pref.setString('email',email);
+  //   await pref.setString('phone',phoneNumber);
+  // }
 }
