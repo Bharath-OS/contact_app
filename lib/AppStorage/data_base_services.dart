@@ -4,6 +4,10 @@ import 'package:path/path.dart';
 
 class DataBaseServices {
   static Database? _db;
+  final String _dbName = "contacts.db";
+  final String _nameColumn = "name";
+  final String _emailColumn = "email";
+  final String _phoneColumn = "phone";
 
   static final DataBaseServices instance = DataBaseServices._constructor();
   DataBaseServices._constructor();
@@ -32,5 +36,14 @@ class DataBaseServices {
       },
     );
     return database;
+  }
+
+  addContact(String name, String email, String phoneNumber) async{
+    final db = await database;
+    await db.insert(_dbName, {
+      _nameColumn:name,
+      _emailColumn:email,
+      _phoneColumn:phoneNumber
+    });
   }
 }

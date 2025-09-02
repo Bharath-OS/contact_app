@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:week12/Screens/register.dart';
 import 'package:week12/local_storage.dart';
 import 'package:week12/screens/home.dart';
 
@@ -27,19 +28,20 @@ class _LoginPageState extends State<LoginPage> {
       // bool? isLogged = await LocalStorage.isLoggedIn;
       String name = await LocalStorage.getUserName;
       String email = await LocalStorage.getEmail;
-      print(name);
-      print(email);
 
       if (name == _nameController.text && email == _emailController.text) {
         LocalStorage.setLogin(true);
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>HomeScreen()));
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Login Successful')),
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => HomeScreen()),
         );
-      } else {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Login unsuccessful, Register instead')));
+        ).showSnackBar(const SnackBar(content: Text('Login Successful')));
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Login unsuccessful, Register instead')),
+        );
       }
     }
   }
@@ -70,7 +72,14 @@ class _LoginPageState extends State<LoginPage> {
                     value == null || value.isEmpty ? 'Enter your email' : null,
               ),
               const SizedBox(height: 24),
-              ElevatedButton(onPressed: _login, child: const Text('Login')),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ElevatedButton(onPressed: ()=>Navigator.pushReplacement(context, MaterialPageRoute(builder: (_)=>RegistrationScreen())), child: const Text('Register')),
+                  SizedBox(width: 20,),
+                  ElevatedButton(onPressed: _login, child: const Text('Login')),
+                ],
+              ),
             ],
           ),
         ),
