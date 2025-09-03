@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:week12/Screens/home.dart';
 import 'package:week12/Screens/login.dart';
 import 'package:week12/Screens/register.dart';
-import 'package:week12/local_storage.dart';
+import 'package:week12/AppStorage/local_storage.dart';
 
-class SplashSreen extends StatefulWidget {
-  const SplashSreen({super.key});
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
 
   @override
-  State<SplashSreen> createState() => _SplashSreenState();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashSreenState extends State<SplashSreen> {
+class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();

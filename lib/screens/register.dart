@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:week12/Screens/login.dart';
-import 'package:week12/local_storage.dart';
+import 'package:week12/AppStorage/local_storage.dart';
 
 class RegistrationScreen extends StatefulWidget {
   const RegistrationScreen({super.key});
